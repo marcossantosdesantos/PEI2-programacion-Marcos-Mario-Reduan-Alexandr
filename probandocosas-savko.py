@@ -1,5 +1,23 @@
 import numpy as np 
+from numpy import array, dot, zeros
 
+def my_Gauss(A, b):
+    A = array(A, dtype=float)
+    b = array(b, dtype=float)
+
+    N = len(b)
+    x = zeros(N)
+
+    for i in range(0, N):
+        for k in range(i + 1, N):
+            C = A[k, i] / A[i, i]
+            A[k, :] = A[k, :] - C * A[i, :]
+            b[k] = b[k] - C * b[i]
+
+    for i in range(N - 1, -1, -1):
+        x[i] = (b[i] - dot(A[i, i + 1 : N], x[i + 1 : N])) / A[i, i]
+
+    return x
 
 # 1. Matriz de acoplamiento del acelerometro 3D y voltajes medidos (mV)
 M_calib = np . array ([[1.05 ,0.02 , -0.01] , [0.01 ,0.98 ,0.03] , [ -0.02 ,0.01 ,1.02]])
@@ -20,4 +38,5 @@ y_tel = np . array([0 ,85 ,160 ,225 ,280 ,325 ,360 ,385 ,400 ,405 ,400 ,385 ,360
 
 
 a = np.linalg.solve (M_calib, V_medido)
-print (a)
+# print (a)
+# print(my_Gauss(M_calib , V_medido))
