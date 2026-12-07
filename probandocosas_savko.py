@@ -1,5 +1,5 @@
 import numpy as np 
-from numpy import array, dot, zeros,
+from numpy import array, dot, zeros
 
 def my_Gauss(A, b):
     A = array(A, dtype=float)
