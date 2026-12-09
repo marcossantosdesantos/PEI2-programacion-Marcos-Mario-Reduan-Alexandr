@@ -1,28 +1,21 @@
 import numpy as np 
 from numpy import array, dot, zeros
 
-def my_Gauss(A, b):
-    A = array(A, dtype=float)
-    b = array(b, dtype=float)
+def my_gauss_seidel(A, b, x0=None, tol=1e-16, max_iter=100):
+    """
+    Resolución iterativa de un sistema de ecuaciones lineales: A · x = b
+    actualizando cada incógnita con los valores recién calculados en la misma iteración.
 
-    N = len(b)
-    x = zeros(N)
+    Parámetros:
+        A        : matriz cuadrada de coeficientes del sistema (n × n)
+        b        : vector de términos independientes (n)
+        x0       : aproximación inicial de la solución (por defecto, vector de ceros)
+        tol      : tolerancia máxima admitida para el criterio de parada (norma infinito)
+        max_iter : número máximo de iteraciones permitidas antes de detenerse
 
-    for i in range(0, N):
-        for k in range(i + 1, N):
-            C = A[k, i] / A[i, i]
-            A[k, :] = A[k, :] - C * A[i, :]
-            b[k] = b[k] - C * b[i]
-
-    for i in range(N - 1, -1, -1):
-        x[i] = (b[i] - dot(A[i, i + 1 : N], x[i + 1 : N])) / A[i, i]
-
-    return x
-
-import numpy as np
-
-def my_gauss_seidel(A, b, x0=None, tol=1e-6, max_iter=100):
-   
+    Devuelve:
+        x        : vector con la solución aproximada del sistema lineal
+    """
     A = A.astype(float)
     b = b.astype(float)
     n = len(b)
@@ -37,9 +30,7 @@ def my_gauss_seidel(A, b, x0=None, tol=1e-6, max_iter=100):
         
         for i in range(n):
             suma_antes = np.dot(A[i, :i], x[:i])
-            
             suma_despues = np.dot(A[i, i + 1:], x[i + 1:])
-            
             x[i] = (b[i] - suma_antes - suma_despues) / A[i, i]
             
         error = np.linalg.norm(x - x_anterior, ord=np.inf)
@@ -50,64 +41,27 @@ def my_gauss_seidel(A, b, x0=None, tol=1e-6, max_iter=100):
     raise RuntimeError(f"No convergió tras {max_iter} iteraciones.")
 
 
-def my_lu(A, b):
-    
-    A = A.astype(float)
-    b = b.astype(float)
-    n = len(b)
-    
-    L = np.eye(n)
-    U = np.zeros((n, n))
-    
-    for k in range(n):
 
-        for j in range(k, n):
-            U[k, j] = A[k, j] - np.dot(L[k, :k], U[:k, j])
-            
-        if U[k, k] == 0:
-            raise ValueError("Pivote nulo encontrado. Se requiere pivoteo.")
-            
-        for i in range(k + 1, n):
-            L[i, k] = (A[i, k] - np.dot(L[i, :k], U[:k, k])) / U[k, k]
-            
-    y = np.zeros(n)
-    for i in range(n):
-        y[i] = b[i] - np.dot(L[i, :i], y[:i])
-        
-    x = np.zeros(n)
-    for i in range(n - 1, -1, -1):
-        x[i] = (y[i] - np.dot(U[i, i + 1:], x[i + 1:])) / U[i, i]
-        
-    return x
+def regresion_lineal(x, y):
+    """
+    Ajuste por mínimos cuadrados de una recta por el origen: y = m·x
+    usando las ecuaciones normales (Aᵀ A) m = Aᵀ Y.
 
-def my_jacobi(A, b, x0=None, tol=1e-16, max_iter=100):
+    Parámetros:
+        x : array con la variable independiente (aquí, presión dinámica q [Pa])
+        y : array con la variable dependiente (aquí, fuerza de resistencia F_D [N])
 
-    A = A.astype(float)
-    b = b.astype(float)
-    n = len(b)
-    
-    x = np.zeros(n) if x0 is None else x0.astype(float).copy()
-    
-    if np.any(np.diag(A) == 0):
-        raise ValueError("Hay un cero en la diagonal principal; reordena las filas.")
+    Devuelve:
+        m : pendiente de la recta (aquí, CD·A [m²])
+    """
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
 
-    D = np.diag(A)
-    R = A - np.diagflat(D)
+    ATA = np.array([[np.dot(x, x)]])
+    ATy = np.array([np.dot(x, y)])
 
-    for k in range(1, max_iter + 1):
-        x_nuevo = (b - np.dot(R, x)) / D
-        
-        error = np.linalg.norm(x_nuevo - x, ord=np.inf)
-        if error < tol:
-            print(f"Convergencia alcanzada en {k} iteraciones.")
-            return x_nuevo
-            
-        x = x_nuevo
-        
-    raise RuntimeError(f"No convergió tras {max_iter} iteraciones.")
-
-
-
+    m = my_gauss_seidel(ATA, ATy)
+    return m[0]
 
 # 1. Matriz de acoplamiento del acelerometro 3D y voltajes medidos (mV)
 M_calib = np . array ([[1.05 ,0.02 , -0.01] , 
@@ -131,7 +85,8 @@ y_tel = np . array([0 ,85 ,160 ,225 ,280 ,325 ,360 ,385 ,400 ,405 ,400 ,385 ,360
 
 
 # print (np.linalg.solve (M_calib, V_medido))
-# print(my_Gauss(M_calib , V_medido))
-# print (my_gauss_seidel(M_calib , V_medido))
-# print (my_lu(M_calib,V_medido))
+print (my_gauss_seidel(M_calib , V_medido))
 # Si la matriz es diagonalmente dominante, los métodos iterativos de Jacobi y Gauss-Seidel convergerán. 
+
+print (regresion_lineal(q_tunel, F_drag_tunel)) 
+# Calcula e imprime la pendiente (CD·A) del ajuste lineal por el origen
