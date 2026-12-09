@@ -20,19 +20,29 @@ def my_gauss_seidel(A, b, x0=None, tol=1e-16, max_iter=100):
     b = b.astype(float)
     n = len(b)
     
+     # 1. Inicialización del vector solución
     x = np.zeros(n) if x0 is None else x0.astype(float).copy()
     
+    # Comprobar que no haya ceros en la diagonal principal
     if np.any(np.diag(A) == 0):
         raise ValueError("Hay un cero en la diagonal principal; reordena las filas.")
 
+    # 2. Bucle de iteraciones
     for k in range(1, max_iter + 1):
-        x_anterior = x.copy()
+        x_anterior = x.copy()  # Guardamos x^(k) para comprobar convergencia al final
         
+        # Recorremos cada ecuación i
         for i in range(n):
+            # Suma de los términos anteriores a la diagonal (ya usan los nuevos valores x^(k+1))
             suma_antes = np.dot(A[i, :i], x[:i])
+            
+            # Suma de los términos posteriores a la diagonal (aún tienen los valores viejos x^(k))
             suma_despues = np.dot(A[i, i + 1:], x[i + 1:])
+            
+            # Actualizamos x[i] inmediatamente en el propio vector x
             x[i] = (b[i] - suma_antes - suma_despues) / A[i, i]
             
+        # 3. Criterio de parada (error absoluto máximo entre iteraciones)
         error = np.linalg.norm(x - x_anterior, ord=np.inf)
         if error < tol:
             print(f"Convergencia alcanzada en {k} iteraciones.")
