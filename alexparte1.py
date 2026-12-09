@@ -93,11 +93,12 @@ x_tel = np . array([0 ,48 ,93 ,137 ,178 ,218 ,256 ,292 ,326 ,359 ,390 ,419 ,448 
 y_tel = np . array([0 ,85 ,160 ,225 ,280 ,325 ,360 ,385 ,400 ,405 ,400 ,385 ,360 ,325 ,280 ,225 ,160])
 
 
-
-# print (np.linalg.solve (M_calib, V_medido))
 print (my_gauss_seidel(M_calib , V_medido))
 # Si la matriz es diagonalmente dominante, los métodos iterativos de Jacobi y Gauss-Seidel convergerán. 
-#Comprobado que da lo mismo con la de numpy
+
+# print (np.linalg.solve (M_calib, V_medido))
+# Comprobado que da lo mismo con la de numpy
+
 print (regresion_lineal(q_tunel, F_drag_tunel)) 
 # Calcula e imprime la pendiente (CD·A) del ajuste lineal por el origen
 
