@@ -10,7 +10,7 @@ def my_gauss_seidel(A, b, x0=None, tol=1e-16, max_iter=100):
         A        : matriz cuadrada de coeficientes del sistema (n × n)
         b        : vector de términos independientes (n)
         x0       : aproximación inicial de la solución (por defecto, vector de ceros)
-        tol      : tolerancia máxima admitida para el criterio de parada (norma infinito)
+        tol      : tolerancia máxima admitida para el criterio de parada
         max_iter : número máximo de iteraciones permitidas antes de detenerse
 
     Devuelve:
