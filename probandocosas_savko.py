@@ -97,6 +97,12 @@ y_tel = np . array([0 ,85 ,160 ,225 ,280 ,325 ,360 ,385 ,400 ,405 ,400 ,385 ,360
 # print (np.linalg.solve (M_calib, V_medido))
 print (my_gauss_seidel(M_calib , V_medido))
 # Si la matriz es diagonalmente dominante, los métodos iterativos de Jacobi y Gauss-Seidel convergerán. 
-
+#Comprobado que da lo mismo con la de numpy
 print (regresion_lineal(q_tunel, F_drag_tunel)) 
 # Calcula e imprime la pendiente (CD·A) del ajuste lineal por el origen
+
+# print (polyfit(q_tunel, F_drag_tunel, 1))  Ajuste lineal usando numpy.polyfit para comparación
+# Para este apartado la recta es y = m·x, sin + b.
+# La razón es física: el enunciado dice que F_D = (CD·A)·q. 
+# Si no hay presión dinámica (q = 0), no hay resistencia (F_D = 0), así que la recta tiene que pasar por el origen. La pendiente m es directamente CD·A
+# Por eso cualdo usamos polyfit el valor no es el mismo
