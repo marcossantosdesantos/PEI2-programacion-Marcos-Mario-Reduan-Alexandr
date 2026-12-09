@@ -1,4 +1,4 @@
-# PEI2-programacion-Marcos-Mario-Reduan-Alexandr
+# Grupo 11; Análisis de Trayectoria Balística con resistencia aerodinámica.
 ## Marcos Santos de Santos
 ## Alexandr Savka Hurkalo
 ## Mario Villegas Diestro
