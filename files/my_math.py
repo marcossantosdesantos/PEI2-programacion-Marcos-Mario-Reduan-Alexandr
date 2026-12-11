@@ -117,3 +117,34 @@ def my_modulo_v(vx: array, vy: array,) -> array:
     ###Calcula el modulo de la velocidad a partir de sus componentes en x y y
     v_mod = sqrt(vx**2 + vy**2)
     return v_mod
+def integrar_simpson_compuesto(y_vals: np.ndarray, h: float) -> float:
+    """
+    Calcula la integral definida de una función tabulada en puntos
+    equiespaciados mediante la regla compuesta de Simpson 1/3.
+
+    Parámetros:
+        y_vals (np.ndarray): Valores del integrando f(t_i) en los nodos.
+        h (float): Paso temporal constante entre nodos (dt).
+
+    Retorna:
+        float: Aproximación de la integral definida.
+    """
+    n_subintervalos = len(y_vals) - 1
+    if n_subintervalos < 2 or n_subintervalos % 2 != 0:
+        raise ValueError(
+            "La regla de Simpson 1/3 requiere un número par de subintervalos "
+            f"(número impar de puntos). Recibidos: {len(y_vals)} puntos."
+        )
+
+    suma_impares = np.sum(y_vals[1:-1:2])  # Índices 1, 3, 5, ..., N-1 (peso 4)
+    suma_pares = np.sum(y_vals[2:-2:2])    # Índices 2, 4, 6, ..., N-2 (peso 2)
+
+    return (h / 3.0) * (y_vals[0] + 4.0 * suma_impares + 2.0 * suma_pares + y_vals[-1])
+
+
+def integrar_trapecios_compuesto(y_vals: np.ndarray, h: float) -> float:
+    """
+    Calcula la integral definida mediante la regla compuesta de los trapecios.
+    Útil como método alternativo o de verificación frente a Simpson.
+    """
+    return h * (0.5 * y_vals[0] + np.sum(y_vals[1:-1]) + 0.5 * y_vals[-1])
