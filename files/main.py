@@ -14,9 +14,8 @@ Ejecución:  python main.py
 import numpy as np
 import matplotlib.pyplot as plt
 
-from alexparte1 import my_gauss_seidel, regresion_lineal            # Persona 1: apartados 1 y 2
-from marcos import my_interp, my_gradient, my_modulo_v              # Persona 2: apartados 3 y 4
-from mario_persona3 import ejecutar_persona_3                       # Persona 3: apartados 5 y 6
+from my_math import my_gauss_seidel, regresion_lineal, my_interp, my_gradient, my_modulo_v           # Persona 1: apartados 1 y 2 & Persona 2: apartados 3 y 4
+from physics import ejecutar_física_de_vuelo                       # Persona 3: apartados 5 y 6
 from dashboard import crear_dashboard                               # Persona 4: interfaz gráfica
 
 
@@ -69,7 +68,7 @@ def calcular_resultados() -> dict:
     print("  -> Velocidades subsónicas; v_y cambia de signo en el apogeo, como en un tiro parabólico.\n")
 
     # Apartados 5 y 6 (Persona 3): ya imprime sus propios resultados e interpretaciones
-    res_p3 = ejecutar_persona_3(t_tel, v, cd_a, rho_apogeo)
+    res_p3 = ejecutar_física_de_vuelo(t_tel, v, cd_a, rho_apogeo)
 
     return {
         "a": a,

@@ -221,7 +221,7 @@ def newton_raphson_impacto(
     }
 
 
-def ejecutar_persona_3(
+def ejecutar_física_de_vuelo(
     t_tel: np.ndarray,
     v_tel: np.ndarray,
     cd_a: float,
