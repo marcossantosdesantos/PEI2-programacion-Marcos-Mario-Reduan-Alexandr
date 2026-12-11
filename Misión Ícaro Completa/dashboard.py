@@ -20,7 +20,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.widgets import RadioButtons, Slider
 
-from mario_persona3 import altura_fase_final, newton_raphson_impacto  # Persona 3
+from physics import altura_fase_final, newton_raphson_impacto  # Persona 3
 
 G = 9.81  # m/s^2, solo para expresar aceleraciones en "g"
 

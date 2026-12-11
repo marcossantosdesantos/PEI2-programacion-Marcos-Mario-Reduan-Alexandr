@@ -238,4 +238,4 @@ if __name__ == "__main__":
     vx[-1], vy[-1] = (x_prueba[-1] - x_prueba[-2]) / dt_p, (y_prueba[-1] - y_prueba[-2]) / dt_p
     v_prueba = np.sqrt(vx**2 + vy**2)
 
-    ejecutar_persona_3(t_prueba, v_prueba, cd_a_prueba, rho_prueba)
+    ejecutar_física_de_vuelo(t_prueba, v_prueba, cd_a_prueba, rho_prueba)
