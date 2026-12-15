@@ -87,7 +87,7 @@ def my_gradient(f:array, t:array)->array:
     ##En el interior del vector, se calcula la velocidad en cada punto utilizando la diferencia entre el punto siguiente y el punto anterior, dividiendo por la diferencia en t correspondiente.    
     # Borde final (Regresiva)
     df[-1] = (f[-1] - f[-2]) / (t[-1] - t[-2])
-    #En el borde final del vector, la cvelocidad se calcula de manera analoga a la del borde inicial dado que no se puede hacer como en el interior del vector, ya que no hay un punto siguiente al ultimo punto.
+    #En el borde final del vector, la velocidad se calcula de manera analoga a la del borde inicial dado que no se puede hacer como en el interior del vector, ya que no hay un punto siguiente al ultimo punto.
     return df
 
 def my_modulo_v(vx: array, vy: array,) -> array:
