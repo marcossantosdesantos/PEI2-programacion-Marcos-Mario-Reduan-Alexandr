@@ -1,20 +1,7 @@
 import numpy as np 
 from numpy import array, dot, zeros, linspace, sqrt
 def my_gauss_seidel(A, b, x0=None, tol=1e-16, max_iter=100):
-    """
-    Resolución iterativa de un sistema de ecuaciones lineales: A · x = b
-    actualizando cada incógnita con los valores recién calculados en la misma iteración.
-
-    Parámetros:
-        A        : matriz cuadrada de coeficientes del sistema (n × n)
-        b        : vector de términos independientes (n)
-        x0       : aproximación inicial de la solución (por defecto, vector de ceros)
-        tol      : tolerancia máxima admitida para el criterio de parada
-        max_iter : número máximo de iteraciones permitidas antes de detenerse
-
-    Devuelve:
-        x        : vector con la solución aproximada del sistema lineal
-    """
+   
     A = A.astype(float)
     b = b.astype(float)
     n = len(b)
@@ -50,17 +37,7 @@ def my_gauss_seidel(A, b, x0=None, tol=1e-16, max_iter=100):
     raise RuntimeError(f"No convergió tras {max_iter} iteraciones.")
 
 def regresion_lineal(x, y):
-    """
-    Ajuste por mínimos cuadrados de una recta por el origen: y = m·x
-    usando las ecuaciones normales (Aᵀ A) m = Aᵀ Y.
-
-    Parámetros:
-        x : array con la variable independiente (aquí, presión dinámica q [Pa])
-        y : array con la variable dependiente (aquí, fuerza de resistencia F_D [N])
-
-    Devuelve:
-        m : pendiente de la recta (aquí, CD·A [m²])
-    """
+   
     x = np.asarray(x, dtype=float)
     y = np.asarray(y, dtype=float)
 
@@ -118,17 +95,7 @@ def my_modulo_v(vx: array, vy: array,) -> array:
     v_mod = sqrt(vx**2 + vy**2)
     return v_mod
 def integrar_simpson_compuesto(y_vals: np.ndarray, h: float) -> float:
-    """
-    Calcula la integral definida de una función tabulada en puntos
-    equiespaciados mediante la regla compuesta de Simpson 1/3.
-
-    Parámetros:
-        y_vals (np.ndarray): Valores del integrando f(t_i) en los nodos.
-        h (float): Paso temporal constante entre nodos (dt).
-
-    Retorna:
-        float: Aproximación de la integral definida.
-    """
+   
     n_subintervalos = len(y_vals) - 1
     if n_subintervalos < 2 or n_subintervalos % 2 != 0:
         raise ValueError(
@@ -143,8 +110,5 @@ def integrar_simpson_compuesto(y_vals: np.ndarray, h: float) -> float:
 
 
 def integrar_trapecios_compuesto(y_vals: np.ndarray, h: float) -> float:
-    """
-    Calcula la integral definida mediante la regla compuesta de los trapecios.
-    Útil como método alternativo o de verificación frente a Simpson.
-    """
+    
     return h * (0.5 * y_vals[0] + np.sum(y_vals[1:-1]) + 0.5 * y_vals[-1])
