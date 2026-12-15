@@ -1,18 +1,4 @@
-"""
-Módulo: dashboard.py
-Responsable: Persona 4 - Misión ÍCARO
-Descripción:
-    Ventana única de matplotlib que reúne los 6 apartados de la práctica.
-    Elementos de la interfaz (todos de matplotlib.widgets):
-      - RadioButtons : selector de vista (apartados 1 a 6).
-      - Slider       : velocidad límite v_lim del modelo de caída (solo en la vista 6);
-                       al moverlo se recalcula el impacto con Newton-Raphson en tiempo real.
-      - ax.text      : panel inferior con el resultado numérico y su interpretación física.
 
-    Este módulo NO calcula nada de los apartados 1-5 (eso lo hacen los módulos de
-    las personas 1, 2 y 3): solo dibuja los resultados que recibe en el diccionario `res`
-    que prepara main.py. Lo único que recalcula es el apartado 6 al mover el Slider.
-"""
 
 import textwrap
 
@@ -214,16 +200,7 @@ FUNCIONES_VISTA = {
 # ==============================================================================
 
 def crear_dashboard(res: dict):
-    """
-    Construye la ventana con RadioButtons + Slider + panel de texto.
-
-    Parámetros:
-        res (dict): resultados de todos los apartados (los prepara main.py).
-
-    Retorna:
-        (fig, widgets): la figura y los widgets. Hay que guardar la referencia a los
-        widgets (main.py lo hace) o matplotlib los elimina y la interfaz deja de responder.
-    """
+   
     fig = plt.figure(figsize=(13, 8))
     fig.suptitle("Misión ÍCARO - Dashboard de telemetría de la sonda", fontsize=14, fontweight="bold")
 
