@@ -1,15 +1,4 @@
-"""
-Módulo: main.py
-Misión ÍCARO - Punto de entrada de la práctica.
 
-Flujo:
-    1. Carga los datos en bruto del enunciado.
-    2. Llama a las funciones de cada persona (apartados 1 a 6) y muestra por consola
-       cada resultado con su interpretación física.
-    3. Lanza el dashboard (Persona 4) con todos los resultados.
-
-Ejecución:  python main.py
-"""
 
 import numpy as np
 import matplotlib.pyplot as plt
