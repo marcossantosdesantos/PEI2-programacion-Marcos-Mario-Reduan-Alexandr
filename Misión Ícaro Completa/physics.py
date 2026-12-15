@@ -1,7 +1,4 @@
-"""
-Módulo: physics.py
-Misión ÍCARO - Modelos físicos de aerodinámica, energía disipada y caída.
-"""
+
 
 import numpy as np
 from my_math import integrar_simpson_compuesto, integrar_trapecios_compuesto
@@ -17,20 +14,7 @@ def calcular_energia_disipada(
     rho_media: float,
     metodo: str = "simpson",
 ) -> dict:
-    """
-    Calcula el trabajo total disipado por la fuerza de resistencia aerodinámica:
-        W_drag = int_0^{t_f} (0.5 * rho_media * (C_D * A) * v(t)^3) dt
-
-    Parámetros:
-        t (np.ndarray): Vector de tiempos de telemetría (s).
-        v (np.ndarray): Módulo de la velocidad en cada instante (m/s) [Persona 2].
-        cd_a (float): Parámetro aerodinámico C_D * A (m^2) [Persona 1].
-        rho_media (float): Densidad del aire interpolada en apogeo (kg/m^3) [Persona 1].
-        metodo (str): 'simpson' (por defecto) o 'trapecios'.
-
-    Retorna:
-        dict: Resultados numéricos, arrays auxiliares y texto de interpretación física.
-    """
+  
     t = np.asarray(t, dtype=float)
     v = np.asarray(v, dtype=float)
     dt = float(t[1] - t[0])
@@ -79,13 +63,7 @@ def calcular_energia_disipada(
 # ==============================================================================
 
 def altura_fase_final(t: float | np.ndarray, v_lim: float = 35.0) -> float | np.ndarray:
-    """
-    Modelo analítico de altitud para la fase final de caída (válido para t > 5 s):
-        y(t) = 400 - v_lim * (t - 5) - 150 * exp(-0.2 * (t - 5))
-
-    Nota: El parámetro v_lim (35.0 m/s por defecto) permite conectar este modelo
-    con un Slider interactivo en el dashboard de matplotlib si se desea.
-    """
+   
     return 400.0 - v_lim * (t - 5.0) - 150.0 * np.exp(-0.2 * (t - 5.0))
 
 
@@ -103,20 +81,7 @@ def newton_raphson_impacto(
     max_iter: int = 100,
     v_lim: float = 35.0,
 ) -> dict:
-    """
-    Encuentra la raíz t_impacto tal que y(t_impacto) = 0 (con t > 5 s)
-    aplicando el método de Newton-Raphson.
-
-    Parámetros:
-        t0 (float): Semilla inicial en segundos (por defecto 15.0 s).
-        tol (float): Tolerancia de parada para |y(t_k)| y |t_{k+1} - t_k|.
-        max_iter (int): Número máximo de iteraciones permitidas.
-        v_lim (float): Velocidad límite asintótica del modelo (m/s).
-
-    Retorna:
-        dict: Raíz t_impacto, historial de iteraciones, velocidad de impacto,
-              justificación de la semilla e interpretación física.
-    """
+ 
     if t0 <= 5.0:
         raise ValueError("La semilla inicial t0 debe ser estrictamente mayor que 5.0 s.")
 
@@ -189,11 +154,7 @@ def ejecutar_fisica_de_vuelo(
     metodo_int: str = "simpson",
     t0_impacto: float = 15.0,
 ) -> dict:
-    """
-    Función maestra de Persona 3 para ser invocada desde main.py o dashboard.py.
-    Ejecuta ambos apartados, imprime los resultados interpretados y devuelve un
-    diccionario unificado con todos los datos para la interfaz gráfica.
-    """
+  
     res_ap5 = calcular_energia_disipada(t_tel, v_tel, cd_a, rho_media, metodo=metodo_int)
     res_ap6 = newton_raphson_impacto(t0=t0_impacto)
 
